@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Titan Clicker</title>
+    <style>
+        body {
+            background-color: #111;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+        }
+
+        h1 {
+            margin-top: 40px;
+        }
+
+        #score {
+            font-size: 28px;
+            margin: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 18px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        #clickBtn {
+            background-color: crimson;
+            color: white;
+        }
+
+        #upgradeBtn {
+            background-color: gold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🔥 Titan Clicker 🔥</h1>
+
+<div id="score">Respect: 0</div>
+
+<button id="clickBtn" onclick="gainRespect()">Attack</button>
+<button id="upgradeBtn" onclick="upgrade()">Upgrade (Cost: 50)</button>
+
+<script>
+    let respect = 0;
+    let power = 1;
+    let upgradeCost = 50;
+
+    function gainRespect() {
+        respect += power;
+        updateScreen();
+    }
+
+    function upgrade() {
+        if (respect >= upgradeCost) {
+            respect -= upgradeCost;
+            power += 1;
+            upgradeCost = Math.floor(upgradeCost * 1.5);
+            updateScreen();
+        }
+    }
+
+    function updateScreen() {
+        document.getElementById("score").innerText = "Respect: " + respect;
+        document.getElementById("upgradeBtn").innerText = 
+            "Upgrade (Cost: " + upgradeCost + ")";
+    }
+</script>
+
+</body>
+</html>
